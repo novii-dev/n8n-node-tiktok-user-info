@@ -1,17 +1,17 @@
 {
 	"name": "n8n-nodes-tiktok-user-info-api",
-	"version": "0.0.0",
-	"description": "PACKAGE_DESCRIPTION",
+	"version": "0.0.1",
+	"description": "Get infomation a TikTok profile/user with fast API. Gain access to TikTok user information with remarkable speed and efficiency through our high-performance API. Real-time, authentic data. No pre-built databases.",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n-nodes",
 		"n8n"
 	],
 	"license": "MIT",
-	"author": {
-		"name": "AUTHOR_NAME",
-		"email": "AUTHOR_EMAIL"
-	},
+  "author": {
+    "name": "novi",
+    "email": "novidev.team@gmail.com"
+  },
 	"engines": {
 		"node": ">=18.10"
 	},

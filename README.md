@@ -1,205 +1,268 @@
-# n8n Nodes - Apify Actor Template
+# n8n Node: TikTok User Info API
 
-This template converts Apify Actors into n8n community nodes. The generation script reads your Actor's input schema and creates the node package structure, which you can then customize and publish.
-Simply provide an Actor ID, and the script generates a complete n8n community node package using your Actor's input schema—ready to customize and publish.
+This n8n node provides information about a TikTok user including details: name, nickname, ID, bio, followers/following
+numbers, play, share and comment count, etc.
 
-[Apify](https://apify.com) is a platform for building, deploying, and publishing web automation tools called Actors, while [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform that connects various services and APIs.
+Since TikTok doesn't provide a good and free API, this node helps you retrieve data from it as an Unofficial API,
+powered by [Apify](https://apify.com?fpr=7hce1m).
 
----
+## Features
 
-## Table of Contents
-
-- [Setup](#setup)
-  - [Prerequisites](#️-prerequisites)
-  - [1. Generate Your Node](#1-generate-your-node)
-  - [2. Customize Your Node](#2-customize-your-node)
-    - [Actor schema constants](#actor-schema-constants)
-    - [Node icon](#node-icon)
-    - [Subtitle](#subtitle)
-    - [Node description](#node-description)
-    - [AI tool result filtering](#ai-tool-result-filtering)
-    - [Node discoverability](#node-discoverability)
-- [Development](#development)
-- [Getting help](#getting-help)
-
-## Setup
-
-### ⚙️ Prerequisites
-
-- Node.js v23.11.1 or higher
-- A valid Apify Actor ID from the [Apify Store](https://apify.com/store)
+- **User details** - Retrieve all user-related information with remarkable speed and efficiency.
+- **Real-time data** - Authentic, real-time data from TikTok. No pre-built databases.
+- **Flexible Inputs** - Search by username, user ID, or profile URL.
 
 ---
 
-### 1. Generate Your Node
+## Installation
 
-Install dependencies:
+To install this node in your n8n instance:
 
-```bash
-npm install
-```
-
-Run the generation script:
-
-```bash
-npm run create-actor-app
-```
-
-When prompted, enter your Actor ID. Find this in your Actor's console URL, for example, if your Actor page is `https://console.apify.com/actors/aYG0l9s7dbB7j3gbS/input`, the Actor ID is `aYG0l9s7dbB7j3gbS`.
-
-The script fetches your Actor's metadata and input schema, generates node files with proper naming, converts Actor input fields into n8n node parameters, and creates all necessary boilerplate code.
-
-Test the generated node:
-
-```bash
-npm run build
-npm run dev
-```
+1. Go to **Settings > Community Nodes**.
+2. Click **Install a community node**.
+3. Enter `n8n-nodes-tiktok-user-info-api` and click **Install**.
 
 ---
 
-### 2. Customize Your Node
+## Configuration
 
-After generation, your node files will be located in:
-```
-nodes/Apify<YourActorName>/
-```
+### Authentication
 
-For example, if you converted the **Website Content Crawler** Actor, the folder will be:
-```
-nodes/ApifyWebsiteContentCrawler/
-```
+This node requires an Apify account. You can authenticate using:
 
-#### Customization
+- **Apify API Key**: Your personal API token from the Apify Console.
+- **Apify OAuth2**: Direct authentication via Apify's OAuth flow.
 
-The generated code includes five sections labeled with `SNIPPET` comments. Search for `SNIPPET` in your IDE to locate them quickly.
+### Input Parameters
 
-##### Actor schema constants
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-The script generates these constants from your Actor's metadata:
-
-```typescript
-export const ACTOR_ID = 'aYG0l9s7dbB7j3gbS'
-export const CLASS_NAME = 'ApifyWebsiteContentCrawler'
-export const DISPLAY_NAME = 'Apify Website Content Crawler'
-export const DESCRIPTION = ''
-```
-
-> **Tip:** Change `DISPLAY_NAME` or `DESCRIPTION` to adjust how your node appears in the n8n interface.
+| **FIELD** | **Type** | **Description**                                                   |
+|-----------|----------|-------------------------------------------------------------------|
+| usernames | List     | List of TikTok usernames to scrape. Has higher priority than URL. |
+| userIds   | List     | List of TikTok User IDs.                                          |
+| urls      | List     | List of TikTok profile URLs.                                      |
+| username  | String   | Single TikTok username. Default: `nike`.                          |
+| userId    | String   | Single TikTok User ID.                                            |
+| url       | String   | Single TikTok profile URL.                                        |
 
 ---
 
-##### Node icon
+## Output Example
 
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-The default configuration uses the Apify logo:
-
-```typescript
-icon: 'file:logo.svg'
-```
-
-Replace the SVG files in the node directory with your own branding.
-
----
-
-##### Subtitle
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-The subtitle appears beneath your node in n8n workflows:
-
-```typescript
-subtitle: 'Run Scraper',
-```
-
-![Actor Subtitle](./docs/actor-subtitle.png)
-
----
-
-##### Node description
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-This description appears in n8n's node browser:
-
-```typescript
-description: DESCRIPTION,
-```
-
-![Apify Node Description](./docs/node-description.png)
-
----
-
-##### AI tool result filtering
-
-Location: `nodes/Apify{YourActorName}/helpers/genericFunctions.ts`
-
-When your node runs in AI agent workflows, reduce token usage by filtering the returned data:
-
-```typescript
-if (isUsedAsAiTool(this.getNode().type)) {
-  results = results.map((item: any) => ({ markdown: item.markdown }));
-}
-```
-
-AI agents perform better with clean, focused data that takes up less context.
-
----
-
-#### Node discoverability
-
-The `Apify{YourActorName}.node.json` file controls where your node appears in n8n:
+The node returns a JSON object for each user found. Example:
 
 ```json
 {
-  "categories": ["Data & Storage", "Marketing & Content"],
-  "alias": ["crawler", "scraper", "website", "content"]
+	"uid": "208464585232822272",
+	"unique_id": "nike",
+	"nickname": "Nike",
+	"bio_url": "https://linkin.bio/nike",
+	"total_favorited": 18443294,
+	"twitter_id": "",
+	"twitter_name": "",
+	"account_type": 3,
+	"ad_virtual": false,
+	"advance_feature_item_order": [
+		20
+	],
+	"apple_account": 0,
+	"avatar_168x168": {
+		"uri": "tos-useast5-avt-0068-tx/908fe11a62bf22cd36dbea27296d670c",
+		"url_list": [
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_168x168.webp",
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_168x168.jpeg"
+		],
+		"url_prefix": null
+	},
+	"avatar_300x300": {
+		"uri": "tos-useast5-avt-0068-tx/908fe11a62bf22cd36dbea27296d670c",
+		"url_list": [
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_300x300.webp",
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_300x300.jpeg"
+		],
+		"url_prefix": null
+	},
+	"avatar_larger": {
+		"uri": "tos-useast5-avt-0068-tx/908fe11a62bf22cd36dbea27296d670c",
+		"url_list": [
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_1080x1080.webp",
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_1080x1080.jpeg"
+		],
+		"url_prefix": null
+	},
+	"avatar_medium": {
+		"uri": "tos-useast5-avt-0068-tx/908fe11a62bf22cd36dbea27296d670c",
+		"url_list": [
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_720x720.webp",
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_720x720.jpeg"
+		],
+		"url_prefix": null
+	},
+	"avatar_thumb": {
+		"uri": "tos-useast5-avt-0068-tx/908fe11a62bf22cd36dbea27296d670c",
+		"url_list": [
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_100x100.webp",
+			"https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/908fe11a62bf22cd36dbea27296d670c~c5_100x100.jpeg"
+		],
+		"url_prefix": null
+	},
+	"aweme_count": 780,
+	"bio_secure_url": "https://www.tiktok.com/link",
+	"biz_account_info": {
+		"added_contact_and_link_list": null,
+		"coupon_list": null,
+		"leads_gen": {
+			"action_name": "",
+			"business_data": "",
+			"has_leads_gen": false,
+			"page_id": 0,
+			"schema_url": ""
+		},
+		"permission_list": [
+			"001001",
+			"001002",
+			"001003",
+			"001004",
+			"001005",
+			"002001",
+			"002002",
+			"002005",
+			"004001",
+			"004006",
+			"004009",
+			"004012",
+			"006001",
+			"007001",
+			"007003",
+			"007004",
+			"007005",
+			"008001",
+			"010001",
+			"010002",
+			"010003",
+			"015001",
+			"015002",
+			"015003",
+			"018003",
+			"020001",
+			"021001",
+			"018001"
+		]
+	},
+	"can_message_follow_status_list": [
+		0,
+		1,
+		2,
+		4
+	],
+	"category": "Sports, Fitness & Outdoors",
+	"commerce_user_info": {
+		"ad_revenue_rits": null
+	},
+	"commerce_user_level": 0,
+	"custom_verify": "",
+	"display_qna_on_profile": 1,
+	"enterprise_verify_reason": "Verified account",
+	"favoriting_count": 0,
+	"follow_status": 0,
+	"follower_count": 5020466,
+	"follower_status": 0,
+	"following_count": 180,
+	"forward_count": 0,
+	"ins_id": "nike",
+	"is_block": false,
+	"is_blocked": false,
+	"is_effect_artist": false,
+	"is_star": false,
+	"live_commerce": false,
+	"live_push_notification_status": 2,
+	"message_chat_entry": true,
+	"mplatform_followers_count": 0,
+	"music_tab_info": {
+		"show_artist_pick_videos": false
+	},
+	"original_musician": {
+		"digg_count": 0,
+		"music_count": 0,
+		"music_used_count": 0,
+		"new_release_clip_ids": null
+	},
+	"privacy_setting": {
+		"following_visibility": 2
+	},
+	"profile_tab_type": 0,
+	"recommend_reason_relation": "",
+	"room_id": 0,
+	"sec_uid": "MS4wLjABAAAA_3ndMt8d_tECTdpKgCxcx238tOnQZX-20wqN01aMui5zQ7hsqSdff-jC5qYC-Cl_",
+	"secret": 0,
+	"share_info": {
+		"bool_persist": 1,
+		"now_invitation_card_image_urls": null,
+		"share_desc": "Check out Nike! #TikTok",
+		"share_desc_info": "TikTok: Make Every Second Count",
+		"share_image_url": {
+			"uri": "tos-useast5-p-0068-tx/105776f7806b459cb32f294ebd046503_1699287598",
+			"url_list": [
+				"https://p16-sign.tiktokcdn-us.com/obj/tos-useast5-p-0068-tx/105776f7806b459cb32f294ebd046503_1699287598",
+				"https://p19-sign.tiktokcdn-us.com/obj/tos-useast5-p-0068-tx/105776f7806b459cb32f294ebd046503_1699287598"
+			],
+			"url_prefix": null
+		},
+		"share_title": "Join TikTok and see what I’ve been up to!",
+		"share_title_myself": "",
+		"share_title_other": "",
+		"share_url": "https://www.tiktok.com/@nike"
+	},
+	"short_id": "0",
+	"show_effect_list": true,
+	"show_favorite_list": false,
+	"signature": "",
+	"signature_language": "un",
+	"story_status": 0,
+	"supporting_ngo": {},
+	"tab_settings": {
+		"private_tab": {
+			"private_tab_style": 1,
+			"show_private_tab": false
+		}
+	},
+	"verification_type": 0,
+	"video_icon": {
+		"uri": "",
+		"url_list": [],
+		"url_prefix": null
+	},
+	"watch_status": false,
+	"with_commerce_enterprise_tab_entry": false,
+	"with_commerce_entry": false,
+	"with_new_goods": false,
+	"youtube_channel_id": "",
+	"youtube_channel_title": ""
 }
 ```
 
-Adjust `categories` to match your Actor's purpose and add relevant search keywords to `alias`.
+---
 
-The template includes pre-configured authentication in the `credentials/` directory. Users running n8n locally provide their Apify API token. Users on n8n cloud can authenticate via OAuth2.
+## Ethical Use and Data Practices
+
+This scraper operates **without logging in to TikTok**. It only processes data that's **publicly displayed and
+accessible to everyone**.
+
+We've implemented robust technical measures to ensure the scraper operates gently and **doesn't impose an undue burden
+on TikTok's servers**. Our purpose is to facilitate **responsible research and public data analysis**.
 
 ---
 
-## Development
+## Related TikTok Scrapers
 
-Start n8n with your custom node:
+If you need other types of TikTok data, you can use these dedicated scrapers:
 
-```bash
-npm run dev
-```
-
-This launches n8n at `http://localhost:5678` with hot reloading enabled. Changes to your node files automatically refresh.
-
-## Getting help
-
-- [Apify API documentation](https://docs.apify.com)
-- [n8n Community Nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- [n8n community](https://community.n8n.io/)
-
----
-
-> **Before publishing:** Update placeholder values in [package.json](package.json) (AUTHOR_NAME, AUTHOR_EMAIL, PACKAGE_DESCRIPTION) with your information.
-
----
-
-## Published Nodes
-
-Community nodes built with this template:
-
-| Node | npm Package | Creator |
-|------|-------------|---------|
-| **Facebook Search** | [n8n-nodes-facebook-search-ppr](https://www.npmjs.com/package/n8n-nodes-facebook-search-ppr) | [danek](https://apify.com/danek) |
-| **LinkedIn Profile Enrichment** | [n8n-nodes-linkedin-profile-enrichment](https://www.npmjs.com/package/n8n-nodes-linkedin-profile-enrichment) | [anchor](https://apify.com/anchor) |
-| **Google Ads Scraper** | [n8n-nodes-google-ads-scraper](https://www.npmjs.com/package/n8n-nodes-google-ads-scraper) | [silva95gustavo](https://apify.com/silva95gustavo) |
-| **Skip Trace Scraper** | [n8n-nodes-skip-trace](https://www.npmjs.com/package/n8n-nodes-skip-trace) | [one-api](https://apify.com/one-api) |
-| **Google Search** | [n8n-nodes-google-search-scraper](https://www.npmjs.com/package/n8n-nodes-google-search-scraper) | [compass](https://apify.com/compass) |
-| **Google Maps Scraper** | [n8n-nodes-crawler-google-places](https://www.npmjs.com/package/n8n-nodes-crawler-google-places) | [apify](https://apify.com/apify) |
-| **Hypebridge Actors** | [n8n-nodes-hypebridge-actors](https://www.npmjs.com/package/n8n-nodes-hypebridge-actors) | [hypebridge](https://apify.com/hypebridge) |
-
-Built a node with this template? Open a PR to add it to the list!
+| [🗣️ TikTok Comment + Replies](https://apify.com/xtdata/tiktok-comment-scraper?fpr=7hce1m)                                          | [🏆 TikTok Scraper Ultimate](https://apify.com/novi/tiktok-scraper-ultimate?fpr=7hce1m)               | [🔍 Advanced Search TikTok](https://apify.com/novi/advanced-search-tiktok-api?fpr=7hce1m)  |
+|-------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| [⚡ Fast TikTok API (No WM)](https://apify.com/novi/fast-tiktok-api?fpr=7hce1m)                                                      | [👤 Tiktok User Profile API](https://apify.com/novi/tiktok-user-info-api?fpr=7hce1m)                  | [🔍 Advanced Search TikTok](https://apify.com/novi/advanced-search-tiktok-api?fpr=7hce1m)  |
+| [🔎 TikTok Search Scraper](https://apify.com/novi/tiktok-search-api?fpr=7hce1m)                                                     | [📈 Tiktok Trend API](https://apify.com/novi/tiktok-trend-api?fpr=7hce1m)                             | [💬 TikTok Comment API](https://apify.com/novi/tiktok-comment-api?fpr=7hce1m)              |
+| [🎞️ TikTok Profile Videos API](https://apify.com/novi/tiktok-user-api?fpr=7hce1m)                                                  | [#️⃣ TikTok Hashtag API](https://apify.com/novi/tiktok-hashtag-api?fpr=7hce1m)                        | [🎵 TikTok Sound Music API](https://apify.com/novi/tiktok-sound-api?fpr=7hce1m)            |
+| [👥 TikTok Followers API](https://apify.com/novi/tiktok-followers-api?fpr=7hce1m)                                                   | [🔢 Multiple Hashtags Scraper](https://apify.com/novi/multiple-tiktok-hashtag-scraper?fpr=7hce1m)     | [🏆 TikTok Scraper Ultimate](https://apify.com/novi/tiktok-scraper-ultimate?fpr=7hce1m)    |
+| [🎶 TikTok Music Trend API](https://apify.com/novi/tiktok-music-trend-api?fpr=7hce1m)                                               | [🛍️ TikTok Shop Scraper](https://apify.com/novi/tiktok-shop-scraper?fpr=7hce1m)                      | [💰 TikTok Scraper (Pay per video)](https://apify.com/novi/fast-tiktok-scraper?fpr=7hce1m) |
+| [📄 Fast TikTok API (Simple)](https://www.google.com/search?q=https://apify.com/novi/fast-tiktok-api-with-simple-result?fpr=7hce1m) | [🆔 TikTok User Profile Scraper](https://apify.com/xtdata/tiktok-user-information-scraper?fpr=7hce1m) | [📍 TikTok Location API](https://apify.com/novi/tiktok-location-api?fpr=7hce1m)            |
+| [🤖 TikTok AI Video Scraper](https://apify.com/novi/tiktok-ai-video-scraper?fpr=7hce1m)                                             | [🗯️ TikTok Comment (Novi)](https://apify.com/novi/tiktok-comment-scraper?fpr=7hce1m)                 | [🏷️ TikTok Scraper (Fixed price)](https://apify.com/xtdata/tiktok-scraper?fpr=7hce1m)     |
+|                                                                                                                                     |                                                                                                       |                                                                                            |
