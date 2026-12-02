@@ -9,7 +9,10 @@ export class ApifyOAuth2Api implements ICredentialType {
 
 	displayName = 'Apify OAuth2 API';
 
-	icon: Icon = "file:../nodes/ApifyTiktokUserInfoApi/logo.png"
+	icon: Icon = {
+		light: "file:../nodes/ApifyTiktokUserInfoApi/logo.svg",
+		dark: "file:../nodes/ApifyTiktokUserInfoApi/logo.svg",
+	}
 
 	// TODO: documentation URL for Apify OAuth2 API missing
 	documentationUrl = 'https://docs.apify.com/api/v2';

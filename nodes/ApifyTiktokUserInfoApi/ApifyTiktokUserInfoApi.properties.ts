@@ -1,6 +1,5 @@
 import { IExecuteFunctions, INodeProperties } from 'n8n-workflow';
 
-// Helper functions for parameter extraction
 function getFixedCollectionParam(
 	context: IExecuteFunctions,
 	paramName: string,
@@ -13,22 +12,9 @@ function getFixedCollectionParam(
 
 	let result = param[optionName];
 	if (transformType === 'mapValues') {
-		result = result.map((item: any) => item.value);
+		result = result.map((item: any) => item.value).filter((value: any) => value !== '');
 	}
-	return { [paramName]: result };
-}
-
-// @ts-ignore
-function getJsonParam(context: IExecuteFunctions, paramName: string, itemIndex: number): Record<string, any> {
-	try {
-		const rawValue = context.getNodeParameter(paramName, itemIndex);
-		if (typeof rawValue === 'string' && rawValue.trim() === '') {
-			return {};
-		}
-		return { [paramName]: typeof rawValue === 'string' ? JSON.parse(rawValue) : rawValue };
-	} catch (error) {
-		throw new Error(`Invalid JSON in parameter "${paramName}": ${(error as Error).message}`);
-	}
+	return result.length ? { [paramName]: result } : {};
 }
 
 function getOptionalParam(context: IExecuteFunctions, paramName: string, itemIndex: number): Record<string, any> {
@@ -36,16 +22,11 @@ function getOptionalParam(context: IExecuteFunctions, paramName: string, itemInd
 	return value !== undefined && value !== null && value !== '' ? { [paramName]: value } : {};
 }
 
-export function buildActorInput(
-	context: IExecuteFunctions,
-	itemIndex: number,
-	defaultInput: Record<string, any>,
-): Record<string, any> {
+export function buildActorInput(context: IExecuteFunctions, itemIndex: number): Record<string, any> {
 	return {
-		...defaultInput,
-		// Username (s) (usernames)
+		// Username(s) (usernames)
 		...getFixedCollectionParam(context, 'usernames', itemIndex, 'values', 'mapValues'),
-		// User's ID (s) (userIds)
+		// User's ID(s) (userIds)
 		...getFixedCollectionParam(context, 'userIds', itemIndex, 'values', 'mapValues'),
 		// User's URL(s) (urls)
 		...getFixedCollectionParam(context, 'urls', itemIndex, 'values', 'mapValues'),
@@ -80,9 +61,9 @@ const authenticationProperties: INodeProperties[] = [
 
 export const actorProperties: INodeProperties[] = [
   {
-    "displayName": "Username (s)",
+    "displayName": "Username(s)",
     "name": "usernames",
-    "description": "Username of User to scrap. Username has highest priority. Ex: nike",
+    "description": "Username(s) of TikTok users to scrape. Ex: nike",
     "required": false,
     "default": {},
     "type": "fixedCollection",
@@ -98,14 +79,15 @@ export const actorProperties: INodeProperties[] = [
             "displayName": "Value",
             "name": "value",
             "type": "string",
-            "default": ""
+            "default": "",
+            "placeholder": "nike"
           }
         ]
       }
     ]
   },
   {
-    "displayName": "User's ID (s)",
+    "displayName": "User's ID(s)",
     "name": "userIds",
     "description": "User ID, get from other TikTok API data. Ex: 6714563164218679553",
     "required": false,
@@ -132,7 +114,7 @@ export const actorProperties: INodeProperties[] = [
   {
     "displayName": "User's URL(s)",
     "name": "urls",
-    "description": "User URL from TikTok. Ex: https://www.tiktok.com/@nickiminai",
+    "description": "User URL from TikTok. Ex: https://www.tiktok.com/@nickiminaj",
     "required": false,
     "default": {},
     "type": "fixedCollection",
@@ -157,9 +139,9 @@ export const actorProperties: INodeProperties[] = [
   {
     "displayName": "Username",
     "name": "username",
-    "description": "Username of User to scrap. Username has highest priority. Ex: nike",
+    "description": "Legacy single username input. Prefer 'usernames' above. Ex: nike",
     "required": false,
-    "default": "nike",
+    "default": "",
     "type": "string"
   },
   {
@@ -173,7 +155,7 @@ export const actorProperties: INodeProperties[] = [
   {
     "displayName": "User's URL",
     "name": "url",
-    "description": "User URL from TikTok. Ex: https://www.tiktok.com/@nickiminai",
+    "description": "User URL from TikTok. Ex: https://www.tiktok.com/@nickiminaj",
     "required": false,
     "default": "",
     "type": "string"

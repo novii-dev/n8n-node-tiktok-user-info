@@ -3,7 +3,8 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
+	NodeConnectionTypes,
+	NodeOperationError,
 } from 'n8n-workflow';
 import { properties } from './ApifyTiktokUserInfoApi.properties';
 import { runActor } from './helpers/executeActor';
@@ -19,7 +20,7 @@ export const X_PLATFORM_HEADER_ID = 'n8n' as string;
 export const X_PLATFORM_APP_HEADER_ID = 'tiktok-user-info-api-app' as string;
 
 export const DISPLAY_NAME = 'Apify Tiktok User Profile API' as string;
-export const DESCRIPTION = 'Get infomation a TikTok profile/user with fast API. Gain access to TikTok user information with remarkable speed and efficiency through our high-performance API. Real-time, authentic data. No pre-built databases.' as string;
+export const DESCRIPTION = 'Get real-time TikTok user profile information by username, URL, or user ID. Extract followers, following, total likes, video count, bio, links, and verification status with no pre-built databases.' as string;
 
 export class ApifyTiktokUserInfoApi implements INodeType {
 	description: INodeTypeDescription = {
@@ -27,7 +28,7 @@ export class ApifyTiktokUserInfoApi implements INodeType {
 		name: ClassNameCamel,
 
 		// SNIPPET 2: Adjust the icon of your app
-		icon: 'file:logo.png',
+		icon: { light: 'file:logo.svg', dark: 'file:logo.svg' },
 		group: ['transform'],
 		// Mismatched version and defaultVersion as a minor hack to hide "Custom API Call" resource
 		version: [1],
@@ -41,8 +42,8 @@ export class ApifyTiktokUserInfoApi implements INodeType {
 		defaults: {
 			name: DISPLAY_NAME,
 		},
-		inputs: [NodeConnectionType.Main],
-		outputs: [NodeConnectionType.Main],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [
 			{
@@ -83,11 +84,7 @@ export class ApifyTiktokUserInfoApi implements INodeType {
 					pairedItem: { item: i },
 				});
 
-				if (Array.isArray(data)) {
-					returnData.push(...data.map(addPairedItem));
-				} else {
-					returnData.push(addPairedItem(data));
-				}
+				returnData.push(...data.map(addPairedItem));
 			} catch (error) {
 				if (this.continueOnFail()) {
 					returnData.push({
@@ -96,7 +93,7 @@ export class ApifyTiktokUserInfoApi implements INodeType {
 					});
 					continue;
 				}
-				throw error;
+				throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
 			}
 		}
 

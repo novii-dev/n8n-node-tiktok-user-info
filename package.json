@@ -1,17 +1,22 @@
 {
 	"name": "n8n-nodes-tiktok-user-info-api",
-	"version": "0.0.1",
-	"description": "Get infomation a TikTok profile/user with fast API. Gain access to TikTok user information with remarkable speed and efficiency through our high-performance API. Real-time, authentic data. No pre-built databases.",
+	"version": "0.1.0",
+	"description": "Get real-time TikTok user profile information by username, URL, or user ID. Extract followers, following, total likes, video count, bio, links, and verification status with no pre-built databases.",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n-nodes",
-		"n8n"
+		"n8n",
+		"apify",
+		"scraper",
+		"tiktok",
+		"tiktok-scraper",
+		"tiktok-api"
 	],
 	"license": "MIT",
-  "author": {
-    "name": "novi",
-    "email": "novidev.team@gmail.com"
-  },
+	"author": {
+		"name": "novi",
+		"email": "novidev.team@gmail.com"
+	},
 	"engines": {
 		"node": ">=18.10"
 	},
@@ -57,5 +62,6 @@
 		"sharp": "^0.34.2",
 		"ts-jest": "^29.3.2",
 		"typescript": "5.9.2"
-	}
+	},
+	"homepage": "https://apify.com/novi/tiktok-user-info-api?fpr=7hce1m"
 }
